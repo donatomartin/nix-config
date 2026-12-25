@@ -64,7 +64,6 @@ in
     sops # secret manager
     lsof # list open files
     nmap # network discovery
-    mermaid-cli # Mermaid CLI
     openssl # OpenSSL
     tldr # tldr pages
     dust # disk usage analyzer
@@ -128,18 +127,12 @@ in
     obs-studio # video recording sw
     vlc # media player
     anydesk # remote support tool
-    vscode # IDE
-    brave # browser 1
-    firefox # browser 2
+    brave # browser
     tor-browser # tor browser
-    neovide # neovim frontend
-    sqlite-web # SQLite web interface
     seahorse # secret manager
     copyq # clipboard history with integrated ui
     obsidian # note taking app
     dbeaver-bin # database UI
-    texpresso # latex UI
-    texliveFull # latex environment
 
     # Important Dependencies
     xfconf # Xfce config manager
