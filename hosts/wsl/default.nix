@@ -13,6 +13,8 @@
   wsl.defaultUser = "donato";
   networking.hostName = "wsl";
 
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 443;
+
   users.users.donato = {
     shell = pkgs.zsh;
   };
