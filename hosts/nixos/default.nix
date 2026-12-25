@@ -15,8 +15,10 @@
     ./hardware-configuration.nix
 
     inputs.nix-flatpak.nixosModules.nix-flatpak
+    inputs.castmirror.nixosModules.default
 
     # Modules
+    ../../modules/nixos/castmirror.nix
     ../../modules/nixos/inkcut.nix
     ../../modules/nixos/flatpak.nix
 

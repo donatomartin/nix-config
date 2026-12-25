@@ -22,6 +22,12 @@
     };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
+
+    castmirror = {
+      url = "github:donatomartin/castmirror";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
   };
 
   outputs =
@@ -67,9 +73,7 @@
           ./hosts/nixos
           home-manager.nixosModules.home-manager
           {
-            home-manager.extraSpecialArgs = {
-              inherit inputs self;
-            };
+            home-manager.extraSpecialArgs = { inherit inputs self; };
             home-manager.useUserPackages = true;
             home-manager.useGlobalPkgs = true;
             home-manager.backupFileExtension = "backup";
@@ -90,9 +94,7 @@
           home-manager.nixosModules.home-manager
           inputs.nixos-wsl.nixosModules.default
           {
-            home-manager.extraSpecialArgs = {
-              inherit inputs self;
-            };
+            home-manager.extraSpecialArgs = { inherit inputs self; };
             home-manager.useUserPackages = true;
             home-manager.useGlobalPkgs = true;
             home-manager.backupFileExtension = "backup";

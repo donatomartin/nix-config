@@ -1,0 +1,5 @@
+{
+  programs.castmirror = {
+    enable = true;
+  };
+}

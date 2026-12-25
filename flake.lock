@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "castmirror": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796745273,
+        "narHash": "sha256-ufevC4h5J94QSP+MJUy21oaGyIkIkTwlChjJZ3TS3AM=",
+        "owner": "donatomartin",
+        "repo": "castmirror",
+        "rev": "a01abec6d122b4c4a85372dd53ad3b6088f00830",
+        "type": "github"
+      },
+      "original": {
+        "owner": "donatomartin",
+        "repo": "castmirror",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -108,6 +128,7 @@
     },
     "root": {
       "inputs": {
+        "castmirror": "castmirror",
         "home-manager": "home-manager",
         "nix-flatpak": "nix-flatpak",
         "nixos-wsl": "nixos-wsl",
