@@ -23,7 +23,6 @@
 
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     castmirror = {
