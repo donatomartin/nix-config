@@ -30,6 +30,7 @@ in
 
   home.packages = with pkgs; [
     maven # java projects build automation tool
+    nodejs_24 # frontend projects
     starship # better shell prompt
     fzf # fuzzy finder
     sops # secret operations
