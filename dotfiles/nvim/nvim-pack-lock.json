@@ -108,10 +108,6 @@
       "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
-    "nvim-sops": {
-      "rev": "d9366b41426c966458bc8ba08a314a9573ee2d29",
-      "src": "https://github.com/dawidd6/nvim-sops"
-    },
     "nvim-ufo": {
       "rev": "ab3eb124062422d276fae49e0dd63b3ad1062cfc",
       "src": "https://github.com/kevinhwang91/nvim-ufo"
