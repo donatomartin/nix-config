@@ -208,7 +208,7 @@ local multiplier = 40
 local directions = {
   { direction = "left",  key = "h", coords = { x = -multiplier, y = 0, relative = true } },
   { direction = "down",  key = "j", coords = { x = 0, y = multiplier, relative = true } },
-  { direction = "up",   key = "k", coords = { x = 0, y = -multiplier, relative = true } },
+  { direction = "up",    key = "k", coords = { x = 0, y = -multiplier, relative = true } },
   { direction = "right", key = "l", coords = { x = multiplier, y = 0, relative = true } },
 }
 
