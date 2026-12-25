@@ -74,6 +74,9 @@ vim.pack.add({
   -- Snacks
   "https://github.com/folke/snacks.nvim",
 
+  -- FZF Lua
+  "https://github.com/ibhagwan/fzf-lua",
+
   -- Which key
   "https://github.com/folke/which-key.nvim",
 
@@ -105,7 +108,6 @@ vim.pack.add({
 
 })
 
-require "plugins.setup.snacks"
 require "plugins.setup.oil"
 require "plugins.setup.tmux"
 require "plugins.setup.mason"
@@ -130,3 +132,4 @@ require "plugins.setup.comment"
 require "plugins.setup.qfedit"
 require "plugins.setup.sops"
 require "plugins.setup.ufo"
+require "plugins.setup.fzflua"
