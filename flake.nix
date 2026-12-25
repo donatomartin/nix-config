@@ -21,7 +21,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     castmirror = {
       url = "github:donatomartin/castmirror";
@@ -36,6 +39,7 @@
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
+      nixos-wsl,
       ...
     }@inputs:
     let
@@ -66,7 +70,6 @@
       lib = nixpkgs.lib;
     in
     {
-
       nixosConfigurations.nixos = lib.nixosSystem {
         specialArgs = { inherit inputs self; };
         modules = [
@@ -91,8 +94,8 @@
         specialArgs = { inherit inputs self; };
         modules = [
           ./hosts/wsl
+          nixos-wsl.nixosModules.default
           home-manager.nixosModules.home-manager
-          inputs.nixos-wsl.nixosModules.default
           {
             home-manager.extraSpecialArgs = { inherit inputs self; };
             home-manager.useUserPackages = true;
@@ -102,6 +105,5 @@
           }
         ];
       };
-
     };
 }
