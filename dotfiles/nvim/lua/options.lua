@@ -3,6 +3,14 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
 -- UI
+vim.opt.list = true
+vim.opt.listchars = {
+  space = "·", -- Regular spaces (alternative: "•", "∘", "⋅")
+  trail = "•", -- Trailing spaces at the end of a line
+  tab = "» ",  -- Tabs (requires two characters)
+  nbsp = "␣",  -- Non-breaking spaces
+}
+
 vim.o.statuscolumn = " %s%l%C "
 vim.wo.number = true
 vim.wo.relativenumber = true
