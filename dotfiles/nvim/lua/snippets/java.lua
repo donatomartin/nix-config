@@ -4,7 +4,6 @@ local s = ls.snippet
 local i = ls.insert_node
 local f = ls.function_node
 local fmt = require("luasnip.extras.fmt").fmt
-local events = require("luasnip.util.events")
 
 local snippets = {}
 
@@ -184,16 +183,16 @@ addSnippet(s(
 
 -- Mockito when(...).thenReturn(...)
 
-local when_template = [[
+local stub_template = [[
 when({})
 	.thenReturn({});
 {}
 ]]
 
 addSnippet(s(
-  "when",
+  "stub",
   fmt(
-    when_template,
+    stub_template,
     {
       i(1, "condition"),
       i(2, "mockedReturn"),
@@ -202,4 +201,29 @@ addSnippet(s(
   )
 ))
 
+-- Mockito when(...).thenThrow(...)
+
+local error_stub_template = [[
+final String anyErrorMessage = "anyErrorMessage";
+final UBError ubError = new UBError();
+ubError.setClientMessage(anyErrorMessage);
+final FunctionalException exception (ubError);
+
+when({})
+	.thenThrow(exception);
+{}
+]]
+
+addSnippet(s(
+  "estub",
+  fmt(
+    error_stub_template,
+    {
+      i(1, "condition"),
+      i(0),
+    }
+  )
+))
+
 return snippets
+
