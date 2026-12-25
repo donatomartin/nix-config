@@ -21,81 +21,32 @@
     ../../modules/nixos/castmirror.nix
     ../../modules/nixos/inkcut.nix
     ../../modules/nixos/flatpak.nix
+    ../../modules/nixos/nix.nix
 
   ];
 
   # ╭─────────────────────────────────────────────────────────╮
-  # │ Machine
+  # │ Networking
   # ╰─────────────────────────────────────────────────────────╯
-
-  documentation.man.enable = true;
-  documentation.man.generateCaches = true;
-
-  # Bootloader
-  boot = {
-    loader = {
-      systemd-boot.enable = false;
-
-      efi.canTouchEfiVariables = true;
-
-      grub = {
-        enable = true;
-        efiSupport = true;
-        device = "nodev";
-
-        splashImage = ../../assets/splash-screen/catppucin.png;
-        splashMode = "stretch";
-
-        # Keep the graphical menu visible.
-        timeoutStyle = "menu";
-
-        # Nice high-resolution menu.
-        gfxmodeEfi = "auto";
-        gfxpayloadEfi = "keep";
-
-        # Don't clutter the menu with hundreds of old generations.
-        configurationLimit = 20;
-
-        # KDE Breeze GRUB theme.
-        theme = ../../assets/fallout-grub-theme;
-      };
-
-      # Give you time to select a generation.
-      timeout = 3;
-    };
-    plymouth.enable = true;
-
-    # Reduce kernel/systemd noise behind Plymouth
-    consoleLogLevel = 3;
-    initrd.verbose = false;
-  };
-
-  # Disable connecting to the network before the system is up
-  systemd.services.NetworkManager-wait-online.enable = false;
-  systemd.services."home-manager-donato".serviceConfig = {
-    TimeOutStartSec = "25min";
-  };
-
-  # Enable experimental
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-  };
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
-  networking.firewall.enable = true;
-  networking.firewall.allowedUDPPorts = [ ];
-  networking.firewall.allowedTCPPorts = [ ];
-  networking.firewall.allowedTCPPortRanges = [ ];
-  networking.firewall.allowedUDPPortRanges = [ ];
-  networking.firewall.interfaces.raspi.allowedTCPPorts = [
-    8080
-    49374
-    22
-  ];
+  networking.firewall = {
+    enable = true;
+
+    trustedInterfaces = [ "raspi" ];
+
+    allowedUDPPorts = [ ];
+    allowedTCPPorts = [ 8096
+      7236
+    ];
+
+    extraInputRules = "ip saddr 192.168.1.0/24 accept";
+  };
+
+  # ╭─────────────────────────────────────────────────────────╮
+  # │ Locales
+  # ╰─────────────────────────────────────────────────────────╯
 
   # Set your time zone.
   time.timeZone = "Europe/Madrid";
@@ -116,6 +67,10 @@
   };
 
   console.keyMap = "es";
+
+  # ╭─────────────────────────────────────────────────────────╮
+  # │ User
+  # ╰─────────────────────────────────────────────────────────╯
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.donato = {
@@ -180,6 +135,15 @@
     tumbler.enable = true;
     envfs.enable = true;
     displayManager.ly.enable = true;
+  };
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = true;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
   };
 
   services.pipewire = {
@@ -290,6 +254,9 @@
   # │ Other
   # ╰─────────────────────────────────────────────────────────╯
 
+  documentation.man.enable = true;
+  documentation.man.cache.enable = true;
+
   virtualisation = {
     docker.enable = true;
     # virtualbox.host = {
@@ -301,12 +268,32 @@
 
   xdg.portal = {
     enable = true;
-    config.common.default = "gtk";
+
     extraPortals = [
       pkgs.xdg-desktop-portal-gtk
-      pkgs.xdg-desktop-portal-hyprland
     ];
+
+    config.common = {
+      default = [
+        "hyprland"
+        "gtk"
+      ];
+
+      "org.freedesktop.impl.portal.ScreenCast" = [
+        "hyprland"
+      ];
+
+      "org.freedesktop.impl.portal.Screenshot" = [
+        "hyprland"
+      ];
+
+      "org.freedesktop.impl.portal.FileChooser" = [
+        "gtk"
+      ];
+    };
   };
+
+  security.rtkit.enable = true;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

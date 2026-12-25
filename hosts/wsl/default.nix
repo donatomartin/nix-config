@@ -7,6 +7,8 @@
   imports = [
     # include NixOS-WSL modules
     ./hardware-configuration.nix
+
+    ../../modules/nixos/nix.nix
   ];
 
   wsl.enable = true;
@@ -19,14 +21,6 @@
     shell = pkgs.zsh;
   };
   programs.zsh.enable = true;
-
-  # Enable experimental
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-  };
 
   environment.systemPackages = with pkgs; [
     neovim

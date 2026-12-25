@@ -10,6 +10,7 @@
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "sd_mod" "sdhci_pci" ];
   boot.initrd.kernelModules = [ ];
+  boot.initrd.verbose = false;
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
@@ -20,6 +21,49 @@
     "rd.systemd.show_status=auto"
   ];
 
+  # Bootloader
+  boot = {
+    loader = {
+      systemd-boot.enable = false;
+
+      efi.canTouchEfiVariables = true;
+
+      grub = {
+        enable = true;
+        efiSupport = true;
+        device = "nodev";
+
+        splashImage = ../../assets/splash-screen/catppucin.png;
+        splashMode = "stretch";
+
+        # Keep the graphical menu visible.
+        timeoutStyle = "menu";
+
+        # Nice high-resolution menu.
+        gfxmodeEfi = "auto";
+        gfxpayloadEfi = "keep";
+
+        # Don't clutter the menu with hundreds of old generations.
+        configurationLimit = 20;
+
+        # KDE Breeze GRUB theme.
+        theme = ../../assets/fallout-grub-theme;
+      };
+
+      # Give you time to select a generation.
+      timeout = 3;
+    };
+    plymouth.enable = true;
+
+    # Reduce kernel/systemd noise behind Plymouth
+    consoleLogLevel = 3;
+  };
+
+  # Disable connecting to the network before the system is up
+  systemd.services.NetworkManager-wait-online.enable = false;
+  systemd.services."home-manager-donato".serviceConfig = {
+    TimeOutStartSec = "25min";
+  };
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/92b9dc75-f3b6-455a-8895-a25e2702af01";
