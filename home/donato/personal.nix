@@ -51,6 +51,8 @@ in
     papirus-icon-theme
 
     # CLI Tools
+    pandoc # document converter
+    typst # latex simple alternative
     bruno-cli # API web client
     sops # secrets manager
     age # encryption
@@ -80,7 +82,6 @@ in
     brightnessctl # control brightness
     hyprpicker # pick colors from screen
     gammastep # shaders for hyprland
-    appimage-run # run appimages in nixos
     hyprshot # screenshot for hyprland
     acpi # battery status
     zip # zip files
@@ -130,6 +131,7 @@ in
     brave # browser
     tor-browser # tor browser
     seahorse # secret manager
+    nssTools # security libraries
     copyq # clipboard history with integrated ui
     obsidian # note taking app
     dbeaver-bin # database UI
