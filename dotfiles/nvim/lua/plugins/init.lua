@@ -103,6 +103,14 @@ vim.pack.add({
   "https://github.com/kevinhwang91/promise-async",
   "https://github.com/kevinhwang91/nvim-ufo",
 
+  -- Http
+  "https://github.com/rest-nvim/rest.nvim",
+  "https://github.com/manoelcampos/xml2lua",
+  "https://github.com/lunarmodules/lua-mimetypes",
+  "https://github.com/j-hui/fidget.nvim",
+  "https://github.com/nvim-neotest/nvim-nio",
+  "https://github.com/rest-nvim/tree-sitter-http",
+
 })
 
 require "plugins.setup.oil"
@@ -129,3 +137,4 @@ require "plugins.setup.comment"
 require "plugins.setup.qfedit"
 require "plugins.setup.ufo"
 require "plugins.setup.fzflua"
+require "plugins.setup.rest"

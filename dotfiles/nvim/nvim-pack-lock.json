@@ -32,6 +32,10 @@
       "rev": "06bb771690bc9df0763d14769b779062d8f12bc5",
       "src": "https://github.com/ludopinelli/comment-box.nvim"
     },
+    "fidget.nvim": {
+      "rev": "9e0201673e08e997e7cf52afca5565c70bd117f3",
+      "src": "https://github.com/j-hui/fidget.nvim"
+    },
     "floaterm": {
       "rev": "9fbc8ce059ef3956713f211690d7479a4f41daf1",
       "src": "https://github.com/donatomartin/floaterm"
@@ -47,6 +51,10 @@
     "gitsigns.nvim": {
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
+    "lua-mimetypes": {
+      "rev": "7c899be0c402067d11e50d802f0135ba64eccb51",
+      "src": "https://github.com/lunarmodules/lua-mimetypes"
     },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
@@ -136,6 +144,10 @@
       "rev": "3b7077cdc9c53f8d8f2fa25d1bb51178d0aabc4a",
       "src": "https://github.com/donatomartin/qfedit.nvim"
     },
+    "rest.nvim": {
+      "rev": "714d5512aaec5565d55652480c16c26f8d95645d",
+      "src": "https://github.com/rest-nvim/rest.nvim"
+    },
     "snacks.nvim": {
       "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
       "src": "https://github.com/folke/snacks.nvim"
@@ -147,6 +159,10 @@
     "texpresso.vim": {
       "rev": "5630dca6090787c446e72886812a1b6a5716c2fa",
       "src": "https://github.com/let-def/texpresso.vim"
+    },
+    "tree-sitter-http": {
+      "rev": "db8b4398de90b6d0b6c780aba96aaa2cd8e9202c",
+      "src": "https://github.com/rest-nvim/tree-sitter-http"
     },
     "vim-abolish": {
       "rev": "dcbfe065297d31823561ba787f51056c147aa682",
@@ -171,6 +187,10 @@
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
+    },
+    "xml2lua": {
+      "rev": "d827794ac07c8d4f94f28884ea55caeb778c26f4",
+      "src": "https://github.com/manoelcampos/xml2lua"
     },
     "zen-mode.nvim": {
       "rev": "8564ce6d29ec7554eb9df578efa882d33b3c23a7",
