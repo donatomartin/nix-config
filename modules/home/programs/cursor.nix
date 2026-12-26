@@ -25,10 +25,10 @@ let
 in
 {
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     name = "El-Capitan";
     size = 12;
     package = cursorTheme;
   };
-
 }
