@@ -22,6 +22,7 @@
     ../../modules/nixos/inkcut.nix
     ../../modules/nixos/flatpak.nix
     ../../modules/nixos/nix.nix
+    ../../modules/nixos/appimage.nix
 
   ];
 
